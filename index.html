@@ -4,418 +4,108 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ASAR ANTİK | Natürel Sızma Zeytinyağı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --yesil-koyu: #102b1e;
+      --yesil-koyu: #0e2418;
       --yesil-ana: #183b28;
-      --yesil-metin: #243b25;
+      --yesil-yumusak: #244b34;
       --altin: #c5a45d;
-      --altin-acik: #e5ca83;
-      --krem: #f7f4e9;
+      --altin-acik: #e8cf8e;
+      --krem: #f7f4eb;
+      --krem-koyu: #eee8d7;
       --beyaz: #ffffff;
+      --metin: #2c3a2e;
+      --metin-soluk: #5d6c5f;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--krem);
-      color: var(--yesil-metin);
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
+      color: var(--metin);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo, .price {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* En Üst Duyuru Bandı */
+    .topbar {
+      background: var(--yesil-koyu);
+      color: var(--altin-acik);
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(197, 164, 93, 0.25);
     }
 
     /* Üst Başlık */
     header {
-      background: linear-gradient(180deg, var(--yesil-ana) 0%, #133120 100%);
+      background: linear-gradient(180deg, var(--yesil-ana) 0%, #122e1f 100%);
       color: var(--altin-acik);
       text-align: center;
       padding: 36px 15px 28px;
-      border-bottom: 2px solid var(--altin);
     }
     .logo {
-      font-size: 40px;
-      letter-spacing: 8px;
-      font-weight: normal;
+      font-size: 44px;
+      letter-spacing: 9px;
+      font-weight: 600;
       color: var(--altin-acik);
+      line-height: 1.2;
     }
     header p {
-      letter-spacing: 3px;
-      font-size: 12px;
+      letter-spacing: 3.5px;
+      font-size: 11px;
       margin-top: 8px;
-      color: #d8c796;
+      color: #d8c89c;
+      font-weight: 500;
     }
 
-    /* Menü */
+    /* Yapışkan Menü */
     nav {
-      background: var(--yesil-koyu);
+      background: rgba(14, 36, 24, 0.96);
+      backdrop-filter: blur(8px);
       text-align: center;
       padding: 14px 10px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      border-bottom: 1px solid rgba(197, 164, 93, 0.45);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     }
     nav a {
-      color: #f0d99a;
+      color: #f0dfa8;
       text-decoration: none;
-      margin: 0 16px;
-      font-size: 15px;
-      letter-spacing: 0.5px;
+      margin: 0 18px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
       transition: color 0.25s;
     }
     nav a:hover { color: var(--beyaz); }
 
-    /* Hero Alanı */
+    /* Hero Bölümü */
     .hero {
+      position: relative;
       text-align: center;
-      padding: 90px 20px;
-      background: linear-gradient(rgba(16, 43, 30, 0.80), rgba(16, 43, 30, 0.84)),
-                  url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1400');
+      padding: 120px 20px;
+      background:
+        linear-gradient(180deg, rgba(14, 36, 24, 0.72) 0%, rgba(14, 36, 24, 0.85) 100%),
+        url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600');
       background-size: cover;
       background-position: center;
       color: var(--beyaz);
     }
-    .hero h1 {
-      font-size: 40px;
-      color: var(--altin-acik);
-      margin-bottom: 16px;
-      line-height: 1.25;
-    }
-    .hero p {
-      font-size: 18px;
-      max-width: 620px;
-      margin: 0 auto 26px;
-      color: #f2ecdc;
-    }
-
-    /* Butonlar */
-    .button {
-      display: inline-block;
-      background: var(--altin);
-      color: var(--yesil-koyu);
-      padding: 13px 26px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 15px;
-      border-radius: 6px;
-      transition: background 0.25s, transform 0.2s;
-    }
-    .button:hover {
-      background: var(--altin-acik);
-      transform: translateY(-2px);
-    }
-
-    /* Bölümler */
-    section {
-      padding: 60px 20px;
-      text-align: center;
-    }
-    .container {
-      max-width: 1120px;
+    .hero-inner {
+      max-width: 760px;
       margin: 0 auto;
     }
-    h2 {
-      color: var(--yesil-ana);
-      font-size: 32px;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
-    }
-    .divider {
-      width: 70px;
-      height: 2px;
-      background: var(--altin);
-      margin: 0 auto 26px;
-    }
-    .section-desc {
-      max-width: 680px;
-      margin: 0 auto 38px;
-      font-size: 17px;
-      color: #3d523e;
-    }
-
-    /* Ürün Kartları */
-    .products {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 28px;
-    }
-    .product {
-      background: var(--beyaz);
-      width: 320px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #dfd7c0;
-      box-shadow: 0 8px 24px rgba(24, 59, 40, 0.08);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .product:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 14px 32px rgba(24, 59, 40, 0.14);
-    }
-    .product-img-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #221d17;
-      overflow: hidden;
-    }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .product-body {
-      padding: 22px 20px 26px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .badge {
-      display: inline-block;
-      align-self: center;
-      background: #f3ecda;
-      color: #8b6a28;
-      font-size: 12px;
-      letter-spacing: 0.8px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-    }
-    .product h3 {
-      color: var(--yesil-ana);
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-    .product .meta {
-      font-size: 14px;
-      color: #556656;
-      margin-bottom: 14px;
-      font-family: Arial, sans-serif;
-    }
-    .price {
-      font-size: 24px;
-      color: #9b7733;
-      font-weight: bold;
-      margin: auto 0 16px;
-    }
-    .product .button {
-      width: 100%;
-    }
-
-    /* Instagram Bölümü */
-    #instagram-urunleri {
-      background: #efeadd;
-    }
-    .insta-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 40px;
-    }
-    .insta-card {
-      max-width: 340px;
-      width: 100%;
-    }
-    .insta-card h3 {
-      color: var(--yesil-ana);
-      margin-bottom: 12px;
-      font-size: 18px;
-    }
-
-    /* İletişim */
-    .contact-box {
-      background: var(--beyaz);
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 32px 24px;
-      border-radius: 12px;
-      border: 1px solid #dfd7c0;
-      box-shadow: 0 6px 20px rgba(24, 59, 40, 0.06);
-    }
-    .contact-box p {
-      font-size: 17px;
-      margin: 8px 0;
-    }
-    .contact-box a {
-      color: var(--yesil-ana);
-      font-weight: bold;
-      text-decoration: none;
-    }
-    .contact-box a:hover { text-decoration: underline; }
-
-    /* Alt Bilgi */
-    footer {
-      background: var(--yesil-ana);
-      color: #e5d39d;
-      text-align: center;
-      padding: 32px 15px;
-      border-top: 2px solid var(--altin);
-      font-size: 14px;
-      letter-spacing: 1px;
-    }
-    footer p + p { margin-top: 6px; opacity: 0.85; }
-
-    @media (max-width: 600px) {
-      .logo { font-size: 30px; letter-spacing: 5px; }
-      .hero h1 { font-size: 30px; }
-      nav a { margin: 0 9px; font-size: 14px; }
-      .product { width: 100%; max-width: 350px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="logo">ASAR ANTİK</div>
-    <p>ZEYTİNİN HAFIZASI · EGE'NİN MİRASI</p>
-  </header>
-
-  <nav>
-    <a href="#hikaye">Hikâyemiz</a>
-    <a href="#urunler">Ürünlerimiz</a>
-    <a href="#instagram-urunleri">Galeri</a>
-    <a href="#iletisim">İletişim</a>
-  </nav>
-
-  <div class="hero">
-    <h1>Toprağın Hafızası,<br>Sofranın Bereketi</h1>
-    <p>Oğulduruk Asarlık Mevkii'nin zeytinlerinden özenle işlenip sofranıza ulaşan natürel sızma zeytinyağı.</p>
-    <a class="button" href="#urunler">Ürünleri Keşfet</a>
-  </div>
-
-  <section id="hikaye">
-    <div class="container">
-      <h2>Topraktan Sofranıza</h2>
-      <div class="divider"></div>
-      <p class="section-desc">
-        Gördes'in zeytin kültürünü ve yöresel değerlerini yaşatmak için hazırlanmış özel bir marka.
-        Her damlasında Ege'nin emeği ve toprağın hikâyesi.
-      </p>
-    </div>
-  </section>
-
-  <section id="urunler">
-    <div class="container">
-      <h2>Ürünlerimiz</h2>
-      <div class="divider"></div>
-      <div class="products">
-
-        <!-- Ürün 1: 5 L Natürel Sızma -->
-        <div class="product">
-          <div class="product-img-wrap">
-            <img src="img/soğuk sıkım 5 litre.jpeg" alt="ASAR ANTİK 5 Litre Natürel Sızma Zeytinyağı">
-          </div>
-          <div class="product-body">
-            <span class="badge">5 L Teneke</span>
-            <h3>5 Litre Natürel Sızma Zeytinyağı</h3>
-            <p class="meta">Sızdırmaz geri dönüşümlü teneke ambalajında</p>
-            <p class="price">1.500 TL</p>
-            <a class="button" target="_blank" rel="noopener"
-               href="https://wa.me/905348355853?text=Merhaba%2C%205%20Litre%20Nat%C3%BCrel%20S%C4%B1zma%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">
-              WhatsApp ile Sipariş
-            </a>
-          </div>
-        </div>
-
-        <!-- Ürün 2: 5 L Soğuk Sıkım -->
-        <div class="product">
-          <div class="product-img-wrap">
-            <img src="img/naturel sızma 5 litre.jpeg" alt="ASAR ANTİK 5 Litre Soğuk Sıkım Zeytinyağı">
-          </div>
-          <div class="product-body">
-            <span class="badge">Soğuk Sıkım · Filtresiz</span>
-            <h3>5 Litre Soğuk Sıkım Natürel Sızma</h3>
-            <p class="meta">Filtresiz · Soğuk Sıkım · 5 L Teneke</p>
-            <p class="price">2.000 TL</p>
-            <a class="button" target="_blank" rel="noopener"
-               href="https://wa.me/905348355853?text=Merhaba%2C%205%20Litre%20So%C4%9Fuk%20S%C4%B1k%C4%B1m%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">
-              WhatsApp ile Sipariş
-            </a>
-          </div>
-        </div>
-
-        <!-- Ürün 3: 250 ml Hediyelik -->
-        <div class="product">
-          <div class="product-img-wrap">
-            <img src="img/250 ml soğuk sıkım.png" alt="ASAR ANTİK 250 ml Hediyelik Soğuk Sıkım Zeytinyağı">
-          </div>
-          <div class="product-body">
-            <span class="badge">Hediyelik · Soğuk Sıkım</span>
-            <h3>250 ml Hediyelik Soğuk Sıkım</h3>
-            <p class="meta">Filtresiz · Özel kutulu sunum</p>
-            <p class="price" style="font-size:18px;">Fiyat İçin İletişime Geçin</p>
-            <a class="button" target="_blank" rel="noopener"
-               href="https://wa.me/905348355853?text=Merhaba%2C%20250%20ml%20Hediyelik%20So%C4%9Fuk%20S%C4%B1k%C4%B1m%20Zeytinya%C4%9F%C4%B1%20hakk%C4%B1nda%20bilgi%20ve%20sipari%C5%9F%20vermek%20istiyorum.">
-              WhatsApp ile Bilgi Al
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Instagram Bölümü -->
-  <section id="instagram-urunleri">
-    <div class="container">
-      <h2>Instagram'dan Paylaşımlar</h2>
-      <div class="divider"></div>
-      <p class="section-desc">Ürünlerimizi ve üretim sürecimizi Instagram paylaşımlarımızdan inceleyebilirsiniz.</p>
-
-      <div class="insta-grid">
-        <div class="insta-card">
-          <h3>250 ml Hediyelik Zeytinyağı</h3>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/asarantik/p/DhYqZ4ro6ka/" data-instgrm-version="14" style="width:100%;"></blockquote>
-        </div>
-
-        <div class="insta-card">
-          <h3>5 L Naturel Sızma Zeytinyağı</h3>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/asarantik/p/Dg2vX74IT46/" data-instgrm-version="14" style="width:100%;"></blockquote>
-        </div>
-
-        <div class="insta-card">
-          <h3>5 L Soğuk Sıkım Naturel Sızma</h3>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/asarantik/p/Dg2vWSbIq5P/" data-instgrm-version="14" style="width:100%;"></blockquote>
-        </div>
-      </div>
-
-      <h2 style="margin-top: 20px;">Üretim Sürecimiz</h2>
-      <div class="divider"></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/asarantik/reel/Dg2vG4noQtM/" data-instgrm-version="14" style="max-width:540px;width:100%;margin:0 auto;"></blockquote>
-
-      <p style="margin-top: 24px;">
-        <a href="https://www.instagram.com/asarantik/" target="_blank" rel="noopener" style="color:#183b28;font-weight:bold;text-decoration:none;">
-          Instagram'da @asarantik hesabımızı takip edin →
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section id="iletisim">
-    <div class="container">
-      <h2>Bize Ulaşın</h2>
-      <div class="divider"></div>
-      <div class="contact-box">
-        <p><strong>Gördes Ataman-Koç Öğretmenevi ve Akşam Sanat Okulu</strong></p>
-        <p>Telefon: <a href="tel:02365473347">0236 547 33 47</a></p>
-        <p>WhatsApp Sipariş: <a href="https://wa.me/905348355853" target="_blank" rel="noopener">0534 835 58 53</a></p>
-        <p>Instagram: <a href="https://www.instagram.com/asarantik/" target="_blank" rel="noopener">@asarantik</a> · <a href="https://www.instagram.com/atamankocogretmenevi/" target="_blank" rel="noopener">@atamankocogretmenevi</a></p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>GÖRDES ATAMAN-KOÇ ÖĞRETMENEVİ MARKASIDIR</p>
-    <p>© 2026 ASAR ANTİK</p>
-  </footer>
-
-  <script async src="https://www.instagram.com/embed.js"></script>
-</body>
-</html>
+    .hero-kicker {
