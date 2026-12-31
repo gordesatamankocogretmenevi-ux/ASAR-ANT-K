@@ -6,103 +6,394 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASAR ANTİK | Natürel Zeytinyağı</title>
 <meta name="description" content="ASAR ANTİK, Gördes Oğulduruk Asarlık Mevkii zeytinlerinden üretilen natürel sızma zeytinyağı.">
+
 <style>
-:root{--green:#172b20;--gold:#c6a45b;--cream:#f5f0e5;--dark:#101b15}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--green);font-family:Georgia,serif}
-header{background:var(--green);color:var(--cream);padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:30px;letter-spacing:4px;color:var(--gold);font-weight:bold}
-nav a{color:var(--cream);text-decoration:none;margin:0 10px;font-family:Arial,sans-serif;font-size:14px}
-.hero{min-height:470px;background:linear-gradient(90deg,rgba(15,34,23,.92),rgba(15,34,23,.45)),url('') center/cover;display:flex;align-items:center;padding:65px 9%;color:white}
-.hero h1{font-size:clamp(38px,6vw,68px);color:var(--gold);margin:0 0 15px}
-.hero p{font-size:20px;max-width:600px;line-height:1.7}
-.btn{display:inline-block;background:var(--gold);color:#172b20;padding:14px 25px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;border-radius:3px;margin-top:12px}
-section{padding:65px 7%}
-.section-title{text-align:center;font-size:34px;color:var(--green);margin:0 0 12px}
-.sub{text-align:center;color:#687467;margin:0 0 38px;font-family:Arial,sans-serif}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;max-width:1100px;margin:auto}
-.product{background:white;padding:18px;text-align:center;border:1px solid #e5ddca}
-.product img{width:100%;height:290px;object-fit:contain;background:#faf8f2}
-.product h3{font-size:22px;min-height:52px}
-.price{font-size:25px;color:#a27c32;font-weight:bold}
-.product .btn{width:100%}
-.story{background:var(--green);color:var(--cream);text-align:center}
-.story h2{color:var(--gold)}
-.story p{max-width:780px;margin:20px auto;line-height:1.9;font-size:18px}
-.video{text-align:center}
-.video iframe{width:min(100%,700px);height:390px;border:0}
-.contact{background:#e9e1d0;text-align:center}
-footer{background:var(--dark);color:#ddd;text-align:center;padding:28px 15px;font-family:Arial,sans-serif;font-size:13px;line-height:2}
-footer a{color:var(--gold);text-decoration:none}
-@media(max-width:600px){header{justify-content:center;gap:15px}nav{text-align:center}nav a{display:inline-block;margin:6px}.hero{min-height:400px;padding:45px 7%}.video iframe{height:230px}}
+:root {
+  --green: #172b20;
+  --gold: #c6a45b;
+  --cream: #f5f0e5;
+  --dark: #101b15;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--green);
+  font-family: Georgia, serif;
+}
+
+header {
+  width: 100%;
+  min-height: 85px;
+  background: var(--green);
+  color: var(--cream);
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  width: 100%;
+  min-height: 470px;
+  background: linear-gradient(90deg, rgba(15,34,23,.94), rgba(15,34,23,.55));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 9%;
+  color: white;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  color: var(--gold);
+  margin: 0 0 15px;
+}
+
+.hero p {
+  font-size: 20px;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #172b20;
+  padding: 14px 25px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  border-radius: 3px;
+  margin-top: 12px;
+}
+
+.btn:hover {
+  background: #dfc47f;
+}
+
+section {
+  width: 100%;
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 34px;
+  color: var(--green);
+  margin: 0 0 12px;
+}
+
+.sub {
+  text-align: center;
+  color: #687467;
+  margin: 0 0 38px;
+  font-family: Arial, sans-serif;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.product {
+  background: white;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid #e5ddca;
+  min-width: 0;
+}
+
+.product img {
+  display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: contain;
+  background: #faf8f2;
+}
+
+.product h3 {
+  font-size: 22px;
+  min-height: 55px;
+  line-height: 1.4;
+}
+
+.price {
+  font-size: 25px;
+  color: #a27c32;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.product .btn {
+  width: 100%;
+  padding: 13px 8px;
+}
+
+.story {
+  background: var(--green);
+  color: var(--cream);
+  text-align: center;
+}
+
+.story h2 {
+  color: var(--gold);
+}
+
+.story p {
+  max-width: 780px;
+  margin: 20px auto;
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+.video {
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+}
+
+.video-frame {
+  width: 100%;
+  max-width: 700px;
+  height: 390px;
+  margin: 25px auto 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 390px;
+  border: 0;
+}
+
+.contact {
+  background: #e9e1d0;
+  text-align: center;
+}
+
+.contact p {
+  line-height: 1.8;
+}
+
+footer {
+  width: 100%;
+  background: var(--dark);
+  color: #ddd;
+  text-align: center;
+  padding: 28px 15px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer strong {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 760px) {
+  header {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .product img {
+    height: 310px;
+  }
+
+  .hero {
+    min-height: 400px;
+    padding: 45px 7%;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+
+  .video-frame {
+    height: 390px;
+  }
+
+  .video-frame iframe {
+    height: 390px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">ASAR ANTİK</div>
-<nav>
-<a href="#urunler">Ürünler</a>
-<a href="#hikayemiz">Hikâyemiz</a>
-<a href="#uretim">Üretim</a>
-<a href="#iletisim">İletişim</a>
-</nav>
+  <div class="logo">ASAR ANTİK</div>
+
+  <nav>
+    <a href="#urunler">Ürünler</a>
+    <a href="#hikayemiz">Hikâyemiz</a>
+    <a href="#uretim">Üretim</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
 </header>
 
 <div class="hero">
-<div>
-<h1>Topraktan Sofrana</h1>
-<p>Gördes Oğulduruk Asarlık Mevkii'nin zeytinlerinden, özenle hazırlanan ASAR ANTİK zeytinyağları.</p>
-<a class="btn" href="#urunler">Ürünlerimizi Keşfedin</a>
-</div>
+  <div class="hero-content">
+    <h1>Topraktan Sofrana</h1>
+    <p>
+      Gördes Oğulduruk Asarlık Mevkii'nin zeytinlerinden,
+      özenle hazırlanan ASAR ANTİK zeytinyağları.
+    </p>
+    <a class="btn" href="#urunler">Ürünlerimizi Keşfedin</a>
+  </div>
 </div>
 
 <section id="urunler">
-<h2 class="section-title">Ürünlerimiz</h2>
-<p class="sub">Doğallığın ve emeğin sofranızdaki karşılığı</p>
-<div class="products">
-<div class="product">
-<img src="naturel-5-litre.webp" alt="5 litre natürel sızma zeytinyağı">
-<h3>5 L Natürel Sızma Zeytinyağı</h3>
-<div class="price">1.500 TL</div>
-<a class="btn" href="https://wa.me/905348355853?text=5%20L%20Nat%C3%BCrel%20S%C4%B1zma%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">WhatsApp ile Sipariş</a>
-</div>
-<div class="product">
-<img src="soguk-sikim-5-litre.webp" alt="5 litre soğuk sıkım natürel sızma zeytinyağı">
-<h3>5 L Soğuk Sıkım Natürel Sızma</h3>
-<div class="price">2.000 TL</div>
-<a class="btn" href="https://wa.me/905348355853?text=5%20L%20So%C4%9Fuk%20S%C4%B1k%C4%B1m%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">WhatsApp ile Sipariş</a>
-</div>
-<div class="product">
-<img src="250-ml-soguk-sikim.webp" alt="250 ml soğuk sıkım zeytinyağı">
-<h3>250 ml Soğuk Sıkım Zeytinyağı</h3>
-<div class="price">300 TL</div>
-<a class="btn" href="https://wa.me/905348355853?text=250%20ml%20So%C4%9Fuk%20S%C4%B1k%C4%B1m%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">WhatsApp ile Sipariş</a>
-</div>
-</div>
+
+  <h2 class="section-title">Ürünlerimiz</h2>
+  <p class="sub">Doğallığın ve emeğin sofranızdaki karşılığı</p>
+
+  <div class="products">
+
+    <div class="product">
+      <img src="naturel-5-litre.webp" alt="5 litre natürel sızma zeytinyağı">
+      <h3>5 L Natürel Sızma Zeytinyağı</h3>
+      <div class="price">1.500 TL</div>
+      <a class="btn" href="https://wa.me/905348355853?text=5%20L%20Nat%C3%BCrel%20S%C4%B1zma%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">
+        WhatsApp ile Sipariş
+      </a>
+    </div>
+
+    <div class="product">
+      <img src="soguk-sikim-5-litre.webp" alt="5 litre soğuk sıkım natürel sızma zeytinyağı">
+      <h3>5 L Soğuk Sıkım Natürel Sızma</h3>
+      <div class="price">2.000 TL</div>
+      <a class="btn" href="https://wa.me/905348355853?text=5%20L%20So%C4%9Fuk%20S%C4%B1k%C4%B1m%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">
+        WhatsApp ile Sipariş
+      </a>
+    </div>
+
+    <div class="product">
+      <img src="250-ml-soguk-sikim.webp" alt="250 ml soğuk sıkım zeytinyağı">
+      <h3>250 ml Soğuk Sıkım Zeytinyağı</h3>
+      <div class="price">300 TL</div>
+      <a class="btn" href="https://wa.me/905348355853?text=250%20ml%20So%C4%9Fuk%20S%C4%B1k%C4%B1m%20Zeytinya%C4%9F%C4%B1%20sipari%C5%9Fi%20vermek%20istiyorum.">
+        WhatsApp ile Sipariş
+      </a>
+    </div>
+
+  </div>
 </section>
 
 <section class="story" id="hikayemiz">
-<h2 class="section-title" style="color:#c6a45b">Asarlık'tan Gelen Lezzet</h2>
-<p>ASAR ANTİK, Gördes'in Oğulduruk Asarlık Mevkii zeytinlerinden doğan bir lezzet hikâyesidir. Zeytinin dalından sofraya uzanan yolculuğunda emeğe, özenli üretime ve doğallığa değer veriyoruz.</p>
+  <h2 class="section-title" style="color:#c6a45b">
+    Asarlık'tan Gelen Lezzet
+  </h2>
+
+  <p>
+    ASAR ANTİK, Gördes'in Oğulduruk Asarlık Mevkii
+    zeytinlerinden doğan bir lezzet hikâyesidir.
+    Zeytinin dalından sofraya uzanan yolculuğunda
+    emeğe, özenli üretime ve doğallığa değer veriyoruz.
+  </p>
 </section>
 
 <section class="video" id="uretim">
-<h2 class="section-title">Üretim Yolculuğumuz</h2>
-<p class="sub">Zeytinin sofranıza uzanan yolculuğunu izleyin.</p>
-<iframe src="https://www.instagram.com/reel/Dg2vG4noQtM/embed" allowfullscreen></iframe>
+  <h2 class="section-title">Üretim Yolculuğumuz</h2>
+  <p class="sub">
+    Zeytinin sofranıza uzanan yolculuğunu izleyin.
+  </p>
+
+  <div class="video-frame">
+    <iframe
+      src="https://www.instagram.com/reel/Dg2vG4noQtM/embed"
+      title="ASAR ANTİK üretim videosu"
+      loading="lazy"
+      allowfullscreen>
+    </iframe>
+  </div>
 </section>
 
 <section class="contact" id="iletisim">
-<h2 class="section-title">Bize Ulaşın</h2>
-<p>Sipariş ve bilgi için WhatsApp üzerinden bize ulaşabilirsiniz.</p>
-<a class="btn" href="https://wa.me/905348355853">WhatsApp: 0534 835 58 53</a>
-<p><a href="https://www.instagram.com/asar-ant-k/" target="_blank">Instagram sayfamızı ziyaret edin</a></p>
+  <h2 class="section-title">Bize Ulaşın</h2>
+  <p>
+    Sipariş ve bilgi için WhatsApp üzerinden bize ulaşabilirsiniz.
+  </p>
+
+  <a class="btn" href="https://wa.me/905348355853">
+    WhatsApp: 0534 835 58 53
+  </a>
+
+  <p>
+    <a href="https://www.instagram.com/asar-ant-k/" target="_blank" rel="noopener">
+      Instagram sayfamızı ziyaret edin
+    </a>
+  </p>
 </section>
 
 <footer>
-<strong>ASAR ANTİK</strong><br>
-Gördes Ataman-Koç Öğretmenevi markasıdır.<br>
-Oğulduruk Asarlık Mevkii – Gördes / Manisa
+  <strong>ASAR ANTİK</strong><br>
+  GÖRDES ATAMAN-KOÇ ÖĞRETMENEVİ MARKASIDIR<br>
+  Oğulduruk Asarlık Mevkii – Gördes / Manisa
 </footer>
+
 </body>
 </html>
